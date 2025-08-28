@@ -1,0 +1,229 @@
+/* General */
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #fdfdfd;
+  color: #333;
+}
+
+/* Headings */
+h1 {
+  background-color: #fff;
+  border-radius: 50px;
+  text-align: center;
+  padding: 10px 20px;
+  transition: 0.3s;
+}
+h1:hover {
+  color: white;
+  transform: scale(1.1);
+  background-color: black;
+}
+
+/* Logo */
+.logo-mmc {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 50px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+nav a {
+  text-decoration: none;
+  color: #333;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+/* Contact Dropdown Menu */
+.contact-menu {
+  position: relative;
+  display: inline-block;
+}
+.contact-menu .nr {
+  pointer-events: auto;
+}
+.contact-options {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: rgb(90, 89, 87);
+  border-radius: 10px;
+  padding: 10px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  z-index: 999;
+  min-width: 200px;
+  color: white;
+}
+.contact-menu:hover .contact-options {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: 0.4s;
+}
+.contact-options ul {
+  list-style: none;
+  padding-left: 10px;
+  margin: 0;
+}
+.contact-options li {
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.contact-options li:hover {
+  background-color: rgb(31, 31, 31);
+  border-radius: 100px;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 20px;
+  background: linear-gradient(135deg, #f7d1e0, #eac4f5);
+}
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+.hero p {
+  font-size: 1.2rem;
+  max-width: 600px;
+}
+.hero button {
+  margin-top: 30px;
+  padding: 12px 30px;
+  font-size: 1rem;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.hero button:hover {
+  background-color: #555;
+}
+
+/* Services Section */
+.services {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 80px 20px;
+  gap: 40px;
+}
+.service-card {
+  background-color: #fff;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  width: 280px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+.service-card h3 {
+  margin-bottom: 15px;
+  color: #e07cd0;
+}
+
+/* Slide-up content */
+.service-details {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(240, 240, 240, 0.95);
+  padding: 15px;
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  text-align: center;
+  z-index: 10;
+}
+.service-card:hover .service-details {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #333;
+  color: #fff;
+}
+
+/* Responsive: iPhone & small screens */
+@media only screen and (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem;
+    padding: 8px 15px;
+  }
+
+  nav {
+    padding: 5px 10px;
+  }
+  .links {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: flex-start;
+  }
+  nav a {
+    margin: 5px 0;
+  }
+
+  .hero {
+    padding: 60px 10px;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .hero button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  .services {
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 5px;
+    gap: 20px;
+  }
+  .service-card {
+    width: 95%;
+    padding: 20px 15px;
+  }
+
+  .contact-options {
+    min-width: 150px;
+  }
+}
